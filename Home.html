@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOC Cybersecurity Academy — Home</title>
+<style>
+/* ================================================================
+   SOC Cybersecurity Academy — Shared Stylesheet
+   Theme: Techida-inspired Green/White Professional
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+  --green:        #22c55e;
+  --green-dark:   #16a34a;
+  --green-darker: #15803d;
+  --green-light:  #dcfce7;
+  --green-xlight: #f0fdf4;
+  --navy:         #0f172a;
+  --text:         #1e293b;
+  --text-light:   #64748b;
+  --text-muted:   #94a3b8;
+  --white:        #ffffff;
+  --bg:           #ffffff;
+  --bg-alt:       #f8fafc;
+  --bg-green:     #f0fdf4;
+  --border:       #e2e8f0;
+  --border-green: #bbf7d0;
+  --shadow-sm:    0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  --shadow:       0 4px 20px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.04);
+  --shadow-lg:    0 10px 40px rgba(0,0,0,.12), 0 4px 12px rgba(0,0,0,.06);
+  --shadow-green: 0 8px 32px rgba(34,197,94,.25);
+  --radius:       12px;
+  --radius-lg:    20px;
+  --nav-h:        72px;
+  --font-head:    'Poppins', sans-serif;
+  --font-body:    'Nunito', sans-serif;
+  --transition:   .3s ease;
+}
+
+[data-theme="dark"] {
+  --green:        #4ade80;
+  --green-dark:   #22c55e;
+  --green-light:  #14532d;
+  --green-xlight: #052e16;
+  --text:         #e2e8f0;
+  --text-light:   #94a3b8;
+  --text-muted:   #64748b;
+  --bg:           #0d1117;
+  --bg-alt:       #161b22;
+  --bg-green:     #0a2218;
+  --border:       #21262d;
+  --border-green: #166534;
+  --shadow:       0 4px 20px rgba(0,0,0,.4);
+  --shadow-lg:    0 10px 40px rgba(0,0,0,.5);
+  --shadow-green: 0 8px 32px rgba(74,222,128,.2);
+  --white:        #0d1117;
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+img { max-width:100%; display:block; }
+a  { text-decoration:none; color:inherit; }
+ul { list-style:none; }
+button { cursor:pointer; font-family:inherit; border:none; background:none; }
+
+/* ── Utility ────────────────────────────────────────────────── */
+.container { max-width:1180px; margin:0 auto; padding:0 1.5rem; }
+.section-pad { padding:90px 0; }
+.section-pad-sm { padding:60px 0; }
+.text-center { text-align:center; }
+.text-green { color:var(--green); }
+.fw-bold { font-weight:700; }
+.d-flex { display:flex; }
+.align-center { align-items:center; }
+.gap-1 { gap:1rem; }
+
+.section-tag {
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size:.8rem; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--green);
+  background:var(--green-xlight); border:1px solid var(--border-green);
+  padding:.35rem 1rem; border-radius:100px;
+  margin-bottom:1rem;
+}
+[data-theme="dark"] .section-tag { background:var(--bg-green); }
+
+.section-title {
+  font-family:var(--font-head);
+  font-size:clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight:800; line-height:1.15;
+  color:var(--text); letter-spacing:-.03em;
+  margin-bottom:1rem;
+}
+.section-title span { color:var(--green); }
+
+.section-subtitle {
+  font-size:1.1rem; color:var(--text-light);
+  line-height:1.75; max-width:640px;
+}
+
+.section-header { margin-bottom:3.5rem; }
+.section-header.centered { text-align:center; }
+.section-header.centered .section-subtitle { margin:0 auto; }
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-family:var(--font-head); font-weight:600; font-size:.95rem;
+  padding:.75rem 1.75rem; border-radius:8px;
+  transition:all var(--transition); white-space:nowrap;
+}
+.btn-primary {
+  background:var(--green); color:#fff;
+  box-shadow:var(--shadow-green);
+}
+.btn-primary:hover {
+  background:var(--green-dark); transform:translateY(-2px);
+  box-shadow:0 12px 36px rgba(34,197,94,.35);
+}
+.btn-outline {
+  background:transparent; color:var(--green);
+  border:2px solid var(--green);
+}
+.btn-outline:hover { background:var(--green); color:#fff; transform:translateY(-2px); }
+.btn-white {
+  background:#fff; color:var(--green-dark); font-weight:700;
+  box-shadow:0 4px 16px rgba(0,0,0,.12);
+}
+.btn-white:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.18); }
+.btn-lg { padding:1rem 2.2rem; font-size:1.05rem; border-radius:10px; }
+
+/* ── Navigation ─────────────────────────────────────────────── */
+.navbar {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  height:var(--nav-h);
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  transition:background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+[data-theme="dark"] .navbar {
+  background:rgba(13,17,23,.95);
+  border-bottom-color:var(--border);
+}
+.navbar.scrolled { box-shadow:var(--shadow); }
+
+.nav-inner {
+  height:var(--nav-h);
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1.5rem;
+}
+
+.nav-logo {
+  display:flex; align-items:center; gap:.75rem;
+  font-family:var(--font-head); font-weight:800;
+  font-size:1.1rem; color:var(--text);
+  white-space:nowrap;
+}
+.nav-logo .logo-icon {
+  width:40px; height:40px; border-radius:10px;
+  background:linear-gradient(135deg, var(--green), var(--green-dark));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; flex-shrink:0;
+  box-shadow:0 4px 12px rgba(34,197,94,.3);
+}
+.nav-logo .logo-text span { color:var(--green); }
+
+.nav-menu { display:flex; align-items:center; gap:.25rem; }
+.nav-link {
+  font-family:var(--font-head); font-weight:600; font-size:.9rem;
+  color:var(--text-light); padding:.5rem .9rem; border-radius:7px;
+  transition:all var(--transition); position:relative;
+}
+.nav-link:hover, .nav-link.active { color:var(--green); background:var(--green-xlight); }
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .nav-link.active { background:var(--bg-green); }
+.nav-link.active::after {
+  content:''; position:absolute; bottom:-1px; left:50%; transform:translateX(-50%);
+  width:50%; height:2px; background:var(--green); border-radius:2px;
+}
+
+.nav-actions { display:flex; align-items:center; gap:.75rem; }
+
+.btn-join {
+  display:inline-flex; align-items:center; gap:.4rem;
+  background:var(--green); color:#fff;
+  font-family:var(--font-head); font-weight:700; font-size:.88rem;
+  padding:.55rem 1.3rem; border-radius:8px;
+  box-shadow:0 4px 14px rgba(34,197,94,.3);
+  transition:all var(--transition);
+}
+.btn-join:hover { background:var(--green-dark); transform:translateY(-1px); box-shadow:var(--shadow-green); }
+
+.theme-toggle {
+  width:38px; height:38px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--bg-alt); border:1px solid var(--border);
+  font-size:1.1rem; transition:all var(--transition);
+}
+.theme-toggle:hover { border-color:var(--green); background:var(--green-xlight); }
+
+.hamburger {
+  display:none; flex-direction:column; gap:5px;
+  width:38px; height:38px; justify-content:center; align-items:center;
+  background:var(--bg-alt); border:1px solid var(--border); border-radius:8px;
+}
+.hamburger span {
+  display:block; width:20px; height:2px;
+  background:var(--text); border-radius:2px; transition:all var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+
+/* Mobile Nav Drawer */
+.mobile-nav {
+  display:none; position:fixed; top:var(--nav-h); left:0; right:0;
+  background:var(--bg); border-bottom:1px solid var(--border);
+  padding:1rem 1.5rem; z-index:999;
+  box-shadow:var(--shadow-lg);
+}
+.mobile-nav.open { display:block; animation:slideDown .3s ease; }
+@keyframes slideDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+.mobile-nav .nav-link { display:block; padding:.8rem 1rem; border-radius:8px; margin-bottom:.25rem; font-size:1rem; }
+
+/* ── Page Wrapper ───────────────────────────────────────────── */
+.page-wrapper { padding-top:var(--nav-h); }
+
+/* ── Page Hero (inner pages) ────────────────────────────────── */
+.page-hero {
+  background:linear-gradient(135deg, var(--navy) 0%, #1a2e1a 100%);
+  padding:80px 0 70px;
+  position:relative; overflow:hidden;
+}
+.page-hero::before {
+  content:''; position:absolute; inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2322c55e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.page-hero .container { position:relative; z-index:1; }
+.page-hero-tag {
+  display:inline-flex; align-items:center; gap:.5rem;
+  color:var(--green); font-size:.82rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase;
+  background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.25);
+  padding:.3rem .9rem; border-radius:100px; margin-bottom:1.25rem;
+}
+.page-hero h1 {
+  font-family:var(--font-head); font-size:clamp(2rem,4.5vw,3.2rem);
+  font-weight:800; color:#fff; letter-spacing:-.03em; line-height:1.1;
+  margin-bottom:.75rem;
+}
+.page-hero h1 span { color:var(--green); }
+.page-hero p { font-size:1.1rem; color:rgba(255,255,255,.7); max-width:600px; line-height:1.75; }
+.page-hero-deco {
+  position:absolute; right:5%; top:50%; transform:translateY(-50%);
+  font-size:8rem; opacity:.06;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display:flex; align-items:center; gap:.5rem;
+  margin-top:1.5rem; font-size:.9rem; color:rgba(255,255,255,.5);
+}
+.breadcrumb a { color:var(--green); }
+.breadcrumb span { color:rgba(255,255,255,.35); }
+
+/* ── Hero Slider ─────────────────────────────────────────────── */
+.hero-slider-section {
+  position:relative; overflow:hidden;
+  min-height:calc(100vh - var(--nav-h));
+  background:var(--bg);
+}
+.hero-slider { position:relative; width:100%; height:100%; }
+
+.slide {
+  position:absolute; inset:0;
+  display:flex; align-items:center;
+  opacity:0; transform:translateX(60px);
+  transition:opacity .7s ease, transform .7s ease;
+  pointer-events:none; z-index:1;
+  min-height:calc(100vh - var(--nav-h));
+  padding:80px 0 60px;
+}
+.slide.active {
+  opacity:1; transform:translateX(0);
+  pointer-events:all; z-index:2;
+}
+.slide.prev { opacity:0; transform:translateX(-60px); z-index:1; }
+
+.slide-inner {
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center; gap:3rem; width:100%;
+}
+@media(max-width:900px) { .slide-inner { grid-template-columns:1fr; text-align:center; } }
+
+.slide-badge {
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:var(--green-xlight); border:1px solid var(--border-green);
+  color:var(--green-dark); font-size:.82rem; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase;
+  padding:.35rem 1rem; border-radius:100px; margin-bottom:1.5rem;
+}
+.slide-badge .live-dot {
+  width:8px; height:8px; background:var(--green);
+  border-radius:50%; animation:pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.5)} 50%{opacity:.7;box-shadow:0 0 0 6px rgba(34,197,94,0)} }
+
+.slide-title {
+  font-family:var(--font-head);
+  font-size:clamp(2.2rem,5vw,4rem);
+  font-weight:900; line-height:1.07;
+  letter-spacing:-.04em; color:var(--text);
+  margin-bottom:1.25rem;
+}
+.slide-title .highlight { color:var(--green); }
+
+.slide-desc {
+  font-size:1.1rem; color:var(--text-light);
+  line-height:1.8; margin-bottom:2rem; max-width:520px;
+}
+@media(max-width:900px) { .slide-desc { margin:0 auto 2rem; } }
+
+.slide-cta { display:flex; gap:1rem; flex-wrap:wrap; }
+@media(max-width:900px) { .slide-cta { justify-content:center; } }
+
+.slide-stats {
+  display:flex; gap:2rem; margin-top:2.5rem;
+  padding-top:2rem; border-top:1px solid var(--border);
+}
+@media(max-width:900px) { .slide-stats { justify-content:center; } }
+
+.slide-stat-num {
+  font-family:var(--font-head); font-size:1.8rem;
+  font-weight:800; color:var(--green); display:block; line-height:1;
+}
+.slide-stat-label { font-size:.82rem; color:var(--text-light); margin-top:.25rem; font-weight:600; }
+
+/* Slider illustration */
+.slide-visual {
+  display:flex; justify-content:center; align-items:center;
+  position:relative;
+}
+.slide-visual svg { width:100%; max-width:520px; height:auto; }
+
+/* Floating card inside slider */
+.float-card {
+  position:absolute; background:var(--bg);
+  border:1px solid var(--border); border-radius:14px;
+  padding:.8rem 1.1rem; box-shadow:var(--shadow-lg);
+  display:flex; align-items:center; gap:.6rem;
+  font-size:.82rem; font-weight:700; color:var(--text);
+  animation:float 3s ease-in-out infinite;
+  white-space:nowrap;
+}
+.float-card.fc1 { top:10%; left:-5%; animation-delay:0s; }
+.float-card.fc2 { bottom:15%; right:-5%; animation-delay:1.5s; }
+.float-card .fc-icon { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+.fc-green { background:rgba(34,197,94,.12); }
+.fc-red   { background:rgba(239,68,68,.12); }
+.fc-blue  { background:rgba(59,130,246,.12); }
+
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+/* Slider Controls */
+.slider-controls {
+  position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:1rem; z-index:10;
+}
+.slider-dot {
+  width:10px; height:10px; border-radius:50%;
+  background:var(--border); border:2px solid var(--border);
+  transition:all var(--transition); cursor:pointer;
+}
+.slider-dot.active { background:var(--green); border-color:var(--green); width:28px; border-radius:5px; }
+
+.slider-arrows {
+  position:absolute; top:50%; z-index:10;
+  display:flex; justify-content:space-between;
+  width:100%; padding:0 1rem; transform:translateY(-50%);
+  pointer-events:none;
+}
+.slider-arrow {
+  width:46px; height:46px; border-radius:50%;
+  background:var(--bg); border:1px solid var(--border);
+  box-shadow:var(--shadow); display:flex; align-items:center;
+  justify-content:center; font-size:1.1rem; color:var(--text-light);
+  transition:all var(--transition); cursor:pointer; pointer-events:all;
+}
+.slider-arrow:hover { background:var(--green); color:#fff; border-color:var(--green); box-shadow:var(--shadow-green); }
+
+/* Progress bar for slider */
+.slider-progress {
+  position:absolute; bottom:0; left:0; height:3px;
+  background:var(--green); border-radius:0;
+  animation:slideProgress 6s linear infinite;
+  z-index:10;
+}
+@keyframes slideProgress { from{width:0} to{width:100%} }
+
+/* ── Stats Bar ─────────────────────────────────────────────── */
+.stats-bar {
+  background:linear-gradient(135deg, var(--navy) 0%, #0f2d1a 100%);
+  padding:60px 0;
+}
+.stats-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:2rem; text-align:center;
+}
+@media(max-width:768px) { .stats-grid { grid-template-columns:repeat(2,1fr); } }
+
+.stat-item { padding:1rem; }
+.stat-num {
+  font-family:var(--font-head); font-size:3rem;
+  font-weight:900; color:var(--green); display:block; line-height:1;
+  margin-bottom:.4rem;
+}
+.stat-label { font-size:.95rem; color:rgba(255,255,255,.6); font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+.stat-icon { font-size:1.8rem; margin-bottom:.75rem; display:block; }
+
+/* ── Feature Cards ─────────────────────────────────────────── */
+.features-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1.75rem;
+}
+@media(max-width:900px) { .features-grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:600px) { .features-grid { grid-template-columns:1fr; } }
+
+.feature-card {
+  background:var(--bg); border:1.5px solid var(--border);
+  border-radius:var(--radius-lg); padding:2rem 1.75rem;
+  transition:all var(--transition); position:relative; overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+.feature-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:4px;
+  background:linear-gradient(90deg, var(--green), var(--green-dark));
+  transform:scaleX(0); transform-origin:left; transition:transform .4s ease;
+}
+.feature-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); border-color:var(--border-green); }
+.feature-card:hover::before { transform:scaleX(1); }
+
+.feature-icon {
+  width:60px; height:60px; border-radius:14px;
+  background:var(--green-xlight); display:flex;
+  align-items:center; justify-content:center;
+  font-size:1.6rem; margin-bottom:1.25rem;
+  transition:all var(--transition);
+}
+[data-theme="dark"] .feature-icon { background:var(--bg-green); }
+.feature-card:hover .feature-icon { background:var(--green); }
+
+.feature-card h3 {
+  font-family:var(--font-head); font-size:1.1rem; font-weight:700;
+  color:var(--text); margin-bottom:.6rem;
+}
+.feature-card p { font-size:.97rem; color:var(--text-light); line-height:1.7; }
+.feature-link {
+  display:inline-flex; align-items:center; gap:.3rem;
+  color:var(--green); font-size:.88rem; font-weight:700;
+  margin-top:1rem; transition:gap var(--transition);
+}
+.feature-link:hover { gap:.6rem; }
+
+/* ── How It Works (Steps) ─────────────────────────────────── */
+.steps-section { background:var(--bg-alt); }
+[data-theme="dark"] .steps-section { background:var(--bg-alt); }
+
+.steps-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:2rem;
+  position:relative;
+}
+.steps-grid::before {
+  content:''; position:absolute;
+  top:40px; left:10%; right:10%; height:2px;
+  background:linear-gradient(90deg, var(--green) 0%, var(--border) 100%);
+  z-index:0;
+}
+@media(max-width:768px) { .steps-grid { grid-template-columns:repeat(2,1fr); }
+  .steps-grid::before { display:none; } }
+@media(max-width:500px) { .steps-grid { grid-template-columns:1fr; } }
+
+.step-card { text-align:center; position:relative; z-index:1; }
+.step-num {
+  width:80px; height:80px; border-radius:50%;
+  background:var(--bg); border:3px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-head); font-size:1.6rem; font-weight:900;
+  color:var(--text-light); margin:0 auto 1.25rem;
+  transition:all var(--transition); box-shadow:var(--shadow);
+}
+.step-card:hover .step-num {
+  background:var(--green); border-color:var(--green);
+  color:#fff; box-shadow:var(--shadow-green);
+}
+.step-icon { font-size:1.8rem; margin-bottom:.75rem; display:block; }
+.step-card h3 { font-family:var(--font-head); font-size:1.05rem; font-weight:700; color:var(--text); margin-bottom:.5rem; }
+.step-card p { font-size:.92rem; color:var(--text-light); line-height:1.6; }
+
+/* ── CTA Banner ──────────────────────────────────────────── */
+.cta-section {
+  background:linear-gradient(135deg, #052e16 0%, #14532d 50%, #166534 100%);
+  padding:80px 0; position:relative; overflow:hidden;
+}
+.cta-section::before {
+  content:''; position:absolute; inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2322c55e' fill-opacity='0.06'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+}
+.cta-inner { position:relative; z-index:1; text-align:center; }
+.cta-inner h2 {
+  font-family:var(--font-head); font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:900; color:#fff; margin-bottom:1rem; letter-spacing:-.02em;
+}
+.cta-inner h2 span { color:var(--green); }
+.cta-inner p { font-size:1.1rem; color:rgba(255,255,255,.7); margin-bottom:2.5rem; }
+.cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+/* ── Topics Page ─────────────────────────────────────────── */
+.topics-filter {
+  display:flex; gap:.75rem; flex-wrap:wrap;
+  margin-bottom:2.5rem;
+}
+.filter-btn {
+  padding:.45rem 1.1rem; border-radius:100px;
+  border:1.5px solid var(--border); background:var(--bg);
+  font-family:var(--font-head); font-size:.85rem; font-weight:600;
+  color:var(--text-light); transition:all var(--transition);
+  cursor:pointer;
+}
+.filter-btn:hover, .filter-btn.active {
+  background:var(--green); color:#fff; border-color:var(--green);
+}
+
+.topic-list { display:flex; flex-direction:column; gap:1rem; }
+.topic-item {
+  background:var(--bg); border:1.5px solid var(--border);
+  border-radius:var(--radius); overflow:hidden;
+  box-shadow:var(--shadow-sm); transition:all var(--transition);
+}
+.topic-item:hover { border-color:var(--border-green); box-shadow:var(--shadow); }
+.topic-item.open { border-color:var(--green); box-shadow:0 4px 20px rgba(34,197,94,.12); }
+
+.topic-header {
+  display:flex; align-items:center; gap:1rem;
+  padding:1.25rem 1.5rem; cursor:pointer; user-select:none;
+}
+.topic-num {
+  width:36px; height:36px; border-radius:8px;
+  background:var(--green-xlight); color:var(--green-dark);
+  font-family:var(--font-head); font-size:.85rem; font-weight:800;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  transition:all var(--transition);
+}
+[data-theme="dark"] .topic-num { background:var(--bg-green); }
+.topic-item.open .topic-num { background:var(--green); color:#fff; }
+
+.topic-title-text { flex:1; font-family:var(--font-head); font-size:1.05rem; font-weight:700; color:var(--text); }
+.topic-badge {
+  font-size:.68rem; font-weight:700; padding:.25rem .65rem;
+  border-radius:6px; text-transform:uppercase; letter-spacing:.07em; flex-shrink:0;
+}
+.badge-core    { background:rgba(34,197,94,.1);  color:var(--green-dark);  border:1px solid rgba(34,197,94,.2); }
+.badge-threat  { background:rgba(239,68,68,.1);  color:#dc2626;            border:1px solid rgba(239,68,68,.2); }
+.badge-network { background:rgba(59,130,246,.1); color:#2563eb;            border:1px solid rgba(59,130,246,.2); }
+.badge-ir      { background:rgba(234,88,12,.1);  color:#ea580c;            border:1px solid rgba(234,88,12,.2); }
+.badge-tool    { background:rgba(124,58,237,.1); color:#7c3aed;            border:1px solid rgba(124,58,237,.2); }
+
+.topic-arrow { color:var(--text-muted); transition:transform var(--transition); font-size:1rem; flex-shrink:0; }
+.topic-item.open .topic-arrow { transform:rotate(180deg); color:var(--green); }
+
+.topic-body { display:none; padding:0 1.5rem 1.75rem; border-top:1px solid var(--border); }
+.topic-item.open .topic-body { display:block; padding-top:1.5rem; }
+
+.topic-section { margin-bottom:1.5rem; }
+.topic-section:last-child { margin-bottom:0; }
+
+.topic-section-label {
+  font-family:'Poppins',monospace; font-size:.72rem; font-weight:700;
+  color:var(--green); letter-spacing:.12em; text-transform:uppercase;
+  margin-bottom:.75rem; display:flex; align-items:center; gap:.4rem;
+}
+.topic-section-label::before { content:'▶'; font-size:.55rem; }
+
+.topic-section p, .topic-section li { font-size:1rem; color:var(--text); line-height:1.8; }
+.topic-section ul { padding-left:1.2rem; }
+.topic-section li { margin-bottom:.4rem; }
+.topic-section strong { color:var(--text); font-weight:700; }
+
+.example-box {
+  background:var(--bg-alt); border:1.5px solid var(--border);
+  border-left:4px solid #ea580c; border-radius:10px;
+  padding:1.25rem 1.5rem; font-size:.97rem; line-height:1.8; color:var(--text);
+}
+[data-theme="dark"] .example-box { background:var(--bg-alt); }
+.example-box .ex-label {
+  color:#ea580c; font-family:var(--font-head); font-size:.72rem;
+  font-weight:800; text-transform:uppercase; letter-spacing:.1em;
+  display:block; margin-bottom:.5rem;
+}
+
+.interview-tip {
+  background:var(--green-xlight); border:1.5px solid var(--border-green);
+  border-left:4px solid var(--green); border-radius:10px;
+  padding:1.25rem 1.5rem;
+}
+[data-theme="dark"] .interview-tip { background:var(--bg-green); }
+.interview-tip .tip-label {
+  color:var(--green-dark); font-family:var(--font-head); font-size:.72rem;
+  font-weight:800; text-transform:uppercase; letter-spacing:.1em;
+  display:block; margin-bottom:.5rem;
+}
+.interview-tip .tip-q { color:var(--green-dark); font-weight:700; font-size:1rem; margin-bottom:.5rem; }
+.interview-tip .tip-a { color:var(--text); font-size:.97rem; line-height:1.8; }
+
+/* ── Interview Page ─────────────────────────────────────── */
+.level-group { margin-bottom:3rem; }
+.level-header {
+  display:flex; align-items:center; gap:1rem;
+  padding:1.1rem 1.5rem; border-radius:12px; margin-bottom:1.5rem;
+  font-family:var(--font-head); font-size:1.25rem; font-weight:800;
+}
+.level-easy { background:rgba(34,197,94,.08); border-left:4px solid var(--green); color:var(--green-dark); }
+.level-med  { background:rgba(234,179,8,.08);  border-left:4px solid #ca8a04;     color:#92400e; }
+.level-hard { background:rgba(239,68,68,.08);  border-left:4px solid #dc2626;     color:#991b1b; }
+[data-theme="dark"] .level-easy { color:var(--green); }
+[data-theme="dark"] .level-med  { color:#fbbf24; }
+[data-theme="dark"] .level-hard { color:#f87171; }
+
+.q-card {
+  background:var(--bg); border:1.5px solid var(--border);
+  border-radius:var(--radius); padding:1.75rem;
+  margin-bottom:1.25rem; box-shadow:var(--shadow-sm);
+  transition:all var(--transition);
+}
+.q-card:hover { border-color:var(--border-green); box-shadow:var(--shadow); }
+
+.q-card-header { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1rem; }
+.q-num {
+  width:32px; height:32px; border-radius:8px;
+  background:var(--green-xlight); color:var(--green-dark);
+  font-family:var(--font-head); font-size:.78rem; font-weight:800;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+[data-theme="dark"] .q-num { background:var(--bg-green); color:var(--green); }
+
+.q-meta { flex:1; }
+.q-question { font-family:var(--font-head); font-size:1.05rem; font-weight:700; color:var(--text); line-height:1.4; }
+.q-difficulty {
+  display:inline-block; margin-top:.4rem;
+  font-size:.68rem; font-weight:700; padding:.2rem .6rem;
+  border-radius:6px; text-transform:uppercase; letter-spacing:.07em;
+}
+.diff-easy { background:rgba(34,197,94,.1);  color:var(--green-dark);  border:1px solid rgba(34,197,94,.2); }
+.diff-med  { background:rgba(234,179,8,.1);  color:#92400e;            border:1px solid rgba(234,179,8,.2); }
+.diff-hard { background:rgba(239,68,68,.1);  color:#991b1b;            border:1px solid rgba(239,68,68,.2); }
+[data-theme="dark"] .diff-easy { color:var(--green); }
+[data-theme="dark"] .diff-med  { color:#fbbf24; }
+[data-theme="dark"] .diff-hard { color:#f87171; }
+
+.answer-reveal-btn {
+  display:inline-flex; align-items:center; gap:.4rem;
+  background:var(--green-xlight); border:1.5px solid var(--border-green);
+  color:var(--green-dark); font-family:var(--font-head); font-size:.82rem;
+  font-weight:700; padding:.45rem 1rem; border-radius:8px;
+  cursor:pointer; transition:all var(--transition); text-transform:uppercase; letter-spacing:.05em;
+}
+.answer-reveal-btn:hover { background:var(--green); color:#fff; border-color:var(--green); }
+[data-theme="dark"] .answer-reveal-btn { background:var(--bg-green); color:var(--green); }
+
+.answer-content {
+  display:none; margin-top:1.25rem;
+  padding:1.25rem 1.5rem; background:var(--bg-alt);
+  border-radius:10px; border:1.5px solid var(--border);
+  font-size:.97rem; line-height:1.85; color:var(--text);
+}
+.answer-content.visible { display:block; animation:fadeIn .3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(-5px)} to{opacity:1;transform:translateY(0)} }
+
+.answer-content code {
+  display:block; background:var(--navy); color:#4ade80;
+  padding:1rem 1.25rem; border-radius:8px; font-size:.88rem;
+  font-family:monospace; margin:.75rem 0; overflow-x:auto; line-height:1.7;
+}
+.pro-tip {
+  margin-top:1rem; padding:.75rem 1rem;
+  background:var(--green-xlight); border-left:3px solid var(--green);
+  border-radius:6px; font-size:.92rem; color:var(--text-light);
+}
+[data-theme="dark"] .pro-tip { background:var(--bg-green); }
+.pro-tip strong { color:var(--green-dark); }
+[data-theme="dark"] .pro-tip strong { color:var(--green); }
+
+/* ── Quiz Page ─────────────────────────────────────────── */
+.quiz-wrapper { max-width:760px; margin:0 auto; }
+
+.quiz-start {
+  text-align:center; padding:4rem 3rem;
+  background:var(--bg); border:1.5px solid var(--border);
+  border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);
+}
+.quiz-start .start-icon { font-size:5rem; margin-bottom:1.5rem; }
+.quiz-start h2 { font-family:var(--font-head); font-size:2rem; font-weight:800; color:var(--text); margin-bottom:1rem; }
+.quiz-start p  { font-size:1.1rem; color:var(--text-light); line-height:1.7; margin-bottom:2rem; }
+
+.quiz-info-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1rem; margin-bottom:2rem;
+}
+@media(max-width:500px) { .quiz-info-grid { grid-template-columns:1fr; } }
+.quiz-info-item {
+  background:var(--bg-alt); border:1px solid var(--border);
+  border-radius:10px; padding:1rem;
+  display:flex; flex-direction:column; align-items:center; gap:.4rem;
+}
+.quiz-info-num { font-family:var(--font-head); font-size:1.5rem; font-weight:800; color:var(--green); }
+.quiz-info-label { font-size:.8rem; color:var(--text-light); font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+
+.quiz-card {
+  background:var(--bg); border:1.5px solid var(--border);
+  border-radius:var(--radius-lg); padding:2.5rem; box-shadow:var(--shadow-lg);
+}
+
+.quiz-header {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:1rem;
+}
+.quiz-q-label { font-family:var(--font-head); font-size:.82rem; font-weight:700; color:var(--text-light); text-transform:uppercase; letter-spacing:.08em; }
+.quiz-score { font-family:var(--font-head); font-size:.9rem; font-weight:800; color:var(--green); }
+
+.quiz-progress-bar {
+  height:5px; background:var(--border); border-radius:3px;
+  margin-bottom:2rem; overflow:hidden;
+}
+.quiz-progress-fill {
+  height:100%; background:linear-gradient(90deg, var(--green), var(--green-dark));
+  border-radius:3px; transition:width .4s ease;
+}
+
+.quiz-question { font-family:var(--font-head); font-size:1.2rem; font-weight:700; color:var(--text); line-height:1.5; margin-bottom:1.75rem; }
+
+.quiz-options { display:flex; flex-direction:column; gap:.85rem; margin-bottom:1.5rem; }
+.quiz-option {
+  background:var(--bg-alt); border:1.5px solid var(--border);
+  border-radius:10px; padding:1rem 1.25rem;
+  display:flex; align-items:center; gap:1rem;
+  cursor:pointer; transition:all var(--transition);
+  font-size:1rem; color:var(--text); text-align:left;
+  font-family:var(--font-body);
+}
+.quiz-option:hover:not(:disabled) { border-color:var(--green); background:var(--green-xlight); color:var(--text); transform:translateX(4px); }
+[data-theme="dark"] .quiz-option:hover:not(:disabled) { background:var(--bg-green); }
+.quiz-option.correct { border-color:var(--green); background:rgba(34,197,94,.07); color:var(--text); }
+.quiz-option.wrong   { border-color:#dc2626; background:rgba(239,68,68,.06); color:var(--text); }
+.quiz-option:disabled { cursor:default; }
+
+.option-key {
+  width:30px; height:30px; border-radius:7px;
+  background:var(--border); display:flex; align-items:center;
+  justify-content:center; font-family:var(--font-head);
+  font-size:.78rem; font-weight:800; flex-shrink:0;
+  transition:all var(--transition); color:var(--text-light);
+}
+.quiz-option.correct .option-key { background:var(--green); color:#fff; }
+.quiz-option.wrong   .option-key { background:#dc2626; color:#fff; }
+
+.quiz-feedback {
+  display:none; padding:1rem 1.25rem;
+  border-radius:10px; font-size:.97rem; line-height:1.7;
+}
+.quiz-feedback.show { display:block; animation:fadeIn .3s ease; }
+.quiz-feedback.correct-fb { background:rgba(34,197,94,.08); border:1.5px solid rgba(34,197,94,.25); color:var(--text); }
+.quiz-feedback.wrong-fb   { background:rgba(239,68,68,.06); border:1.5px solid rgba(239,68,68,.2);  color:var(--text); }
+
+.quiz-next { width:100%; justify-content:center; margin-top:1.25rem; display:none; }
+.quiz-next.show { display:flex; }
+
+.quiz-result {
+  display:none; text-align:center; padding:3.5rem 2rem;
+  background:var(--bg); border:1.5px solid var(--border);
+  border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);
+}
+.result-circle {
+  width:140px; height:140px; border-radius:50%;
+  border:6px solid var(--green); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; margin:0 auto 1.5rem;
+  background:var(--green-xlight); box-shadow:0 0 0 12px rgba(34,197,94,.08);
+}
+[data-theme="dark"] .result-circle { background:var(--bg-green); }
+.result-score { font-family:var(--font-head); font-size:2.5rem; font-weight:900; color:var(--green); line-height:1; }
+.result-total { font-size:.82rem; color:var(--text-light); font-weight:700; }
+.result-title { font-family:var(--font-head); font-size:1.8rem; font-weight:800; color:var(--text); margin-bottom:.6rem; }
+.result-msg   { color:var(--text-light); line-height:1.7; margin-bottom:2rem; font-size:1.05rem; }
+
+/* ── Contact Page ──────────────────────────────────────── */
+.contact-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:3rem; align-items:start; }
+@media(max-width:900px) { .contact-grid { grid-template-columns:1fr; } }
+
+.contact-info-card {
+  background:linear-gradient(145deg, var(--navy) 0%, #1a3a1a 100%);
+  border-radius:var(--radius-lg); padding:2.5rem;
+  position:relative; overflow:hidden;
+}
+.contact-info-card::after {
+  content:'🛡️'; position:absolute; right:-10px; bottom:-20px;
+  font-size:8rem; opacity:.06;
+}
+.contact-info-card h3 { font-family:var(--font-head); font-size:1.6rem; font-weight:800; color:#fff; margin-bottom:.75rem; }
+.contact-info-card p  { color:rgba(255,255,255,.65); line-height:1.75; margin-bottom:2rem; font-size:1rem; }
+
+.contact-item {
+  display:flex; align-items:center; gap:1rem;
+  padding:1rem 1.25rem; background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1); border-radius:12px;
+  margin-bottom:.85rem; transition:all var(--transition);
+}
+.contact-item:hover { background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.3); }
+.ci-icon {
+  width:44px; height:44px; border-radius:10px;
+  background:rgba(34,197,94,.15); display:flex;
+  align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0;
+}
+.ci-text strong { font-family:var(--font-head); font-size:.95rem; font-weight:700; color:#fff; display:block; }
+.ci-text span   { font-size:.88rem; color:rgba(255,255,255,.55); }
+
+.form-card {
+  background:var(--bg); border:1.5px solid var(--border);
+  border-radius:var(--radius-lg); padding:2.5rem; box-shadow:var(--shadow-lg);
+}
+.form-card h3 { font-family:var(--font-head); font-size:1.5rem; font-weight:800; color:var(--text); margin-bottom:1.75rem; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+@media(max-width:500px) { .form-row { grid-template-columns:1fr; } }
+
+.form-group { margin-bottom:1.25rem; }
+.form-label { display:block; font-size:.88rem; font-weight:700; color:var(--text); margin-bottom:.5rem; font-family:var(--font-head); }
+.form-label span { color:#dc2626; }
+.form-input, .form-select, .form-textarea {
+  width:100%; padding:.85rem 1.1rem;
+  background:var(--bg-alt); border:1.5px solid var(--border);
+  border-radius:10px; color:var(--text);
+  font-family:var(--font-body); font-size:1rem;
+  transition:all var(--transition); outline:none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color:var(--green); background:var(--bg);
+  box-shadow:0 0 0 3px rgba(34,197,94,.12);
+}
+.form-input::placeholder, .form-textarea::placeholder { color:var(--text-muted); }
+.form-textarea { height:130px; resize:vertical; }
+.form-submit { width:100%; justify-content:center; }
+
+.form-success {
+  display:none; text-align:center; padding:2.5rem;
+  background:var(--green-xlight); border:1.5px solid var(--border-green);
+  border-radius:12px; margin-top:1.25rem;
+}
+[data-theme="dark"] .form-success { background:var(--bg-green); }
+.form-success.show { display:block; animation:fadeIn .4s ease; }
+.form-success .success-icon { font-size:3rem; margin-bottom:.75rem; }
+.form-success h4 { font-family:var(--font-head); font-size:1.3rem; font-weight:800; color:var(--green-dark); margin-bottom:.4rem; }
+[data-theme="dark"] .form-success h4 { color:var(--green); }
+.form-success p { color:var(--text-light); }
+
+/* FAQ */
+.faq-section { background:var(--bg-alt); }
+.faq-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.25rem; }
+@media(max-width:768px) { .faq-grid { grid-template-columns:1fr; } }
+
+.faq-item {
+  background:var(--bg); border:1.5px solid var(--border);
+  border-radius:var(--radius); overflow:hidden;
+  box-shadow:var(--shadow-sm); transition:border-color var(--transition);
+}
+.faq-item:hover { border-color:var(--border-green); }
+.faq-item.open  { border-color:var(--green); }
+.faq-q {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1.15rem 1.4rem; cursor:pointer; user-select:none;
+  font-family:var(--font-head); font-size:1rem; font-weight:700; color:var(--text);
+}
+.faq-arrow { transition:transform var(--transition); color:var(--text-muted); }
+.faq-item.open .faq-arrow { transform:rotate(180deg); color:var(--green); }
+.faq-a { display:none; padding:0 1.4rem 1.25rem; font-size:.97rem; color:var(--text-light); line-height:1.75; }
+.faq-item.open .faq-a { display:block; animation:fadeIn .3s ease; }
+
+/* ── Footer ─────────────────────────────────────────────── */
+.footer {
+  background:var(--navy);
+  padding:70px 0 0;
+}
+[data-theme="dark"] .footer { background:#060b10; }
+
+.footer-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem; padding-bottom:3rem;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+@media(max-width:900px)  { .footer-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:500px)  { .footer-grid { grid-template-columns:1fr; } }
+
+.footer-brand .logo-row {
+  display:flex; align-items:center; gap:.75rem; margin-bottom:1rem;
+}
+.footer-brand .logo-icon {
+  width:40px; height:40px; border-radius:10px;
+  background:linear-gradient(135deg, var(--green), var(--green-dark));
+  display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+}
+.footer-brand .logo-name { font-family:var(--font-head); font-weight:800; font-size:1.05rem; color:#fff; }
+.footer-brand p { color:rgba(255,255,255,.5); font-size:.95rem; line-height:1.7; margin-bottom:1.5rem; }
+
+.social-links { display:flex; gap:.6rem; }
+.social-link {
+  width:36px; height:36px; border-radius:8px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; color:rgba(255,255,255,.6);
+  transition:all var(--transition);
+}
+.social-link:hover { background:var(--green); border-color:var(--green); color:#fff; }
+
+.footer-col h4 { font-family:var(--font-head); font-size:.95rem; font-weight:800; color:#fff; margin-bottom:1.25rem; letter-spacing:.02em; }
+.footer-links li { margin-bottom:.6rem; }
+.footer-links a { color:rgba(255,255,255,.5); font-size:.92rem; transition:color var(--transition); }
+.footer-links a:hover { color:var(--green); }
+
+.footer-bottom {
+  padding:1.5rem 0; display:flex;
+  align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+}
+.footer-bottom p { color:rgba(255,255,255,.35); font-size:.88rem; }
+.footer-bottom span { color:var(--green); }
+
+/* ── Scroll Reveal Animations ─────────────────────────── */
+.reveal {
+  opacity:0; transform:translateY(30px);
+  transition:opacity .65s ease, transform .65s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:.1s; }
+.reveal-delay-2 { transition-delay:.2s; }
+.reveal-delay-3 { transition-delay:.3s; }
+.reveal-delay-4 { transition-delay:.4s; }
+
+/* ── Responsive ──────────────────────────────────────── */
+@media(max-width:900px) {
+  .hamburger { display:flex; }
+  .nav-menu  { display:none; }
+  .nav-actions .btn-join { display:none; }
+}
+@media(max-width:600px) {
+  .section-pad { padding:65px 0; }
+  .slide { padding:60px 0 50px; }
+  .hero-slider-section { min-height:auto; }
+}
+
+/* ── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width:7px; }
+::-webkit-scrollbar-track { background:var(--bg-alt); }
+::-webkit-scrollbar-thumb { background:var(--border-green); border-radius:4px; }
+::-webkit-scrollbar-thumb:hover { background:var(--green); }
+
+</style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="Home.html" class="nav-logo">
+      <div class="logo-icon">🛡️</div>
+      <div class="logo-text">SOC <span>Cybersecurity</span> Academy</div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="Home.html"          class="nav-link">Home</a></li>
+      <li><a href="SOCTopics.html"     class="nav-link">SOC Topics</a></li>
+      <li><a href="MockInterview.html" class="nav-link">Mock Interview</a></li>
+      <li><a href="Quiz.html"          class="nav-link">Quiz</a></li>
+      <li><a href="ContactUs.html"     class="nav-link">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="SOCTopics.html" class="btn-join">Start Learning →</a>
+      <button class="theme-toggle" title="Toggle theme">🌙</button>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav">
+  <a href="Home.html"          class="nav-link">🏠 Home</a>
+  <a href="SOCTopics.html"     class="nav-link">📚 SOC Topics</a>
+  <a href="MockInterview.html" class="nav-link">💼 Mock Interview</a>
+  <a href="Quiz.html"          class="nav-link">🧠 Quiz</a>
+  <a href="ContactUs.html"     class="nav-link">📬 Contact Us</a>
+</div>
+
+<main class="page-wrapper">
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO SLIDER
+════════════════════════════════════════════════════════════ -->
+<section class="hero-slider-section">
+  <div class="hero-slider">
+
+    <!-- Slide 1 -->
+    <div class="slide">
+      <div class="container">
+        <div class="slide-inner">
+          <div class="slide-content">
+            <div class="slide-badge"><span class="live-dot"></span> For Beginners</div>
+            <h1 class="slide-title">Become a <span class="highlight">SOC Analyst</span><br>From Zero to Hero</h1>
+            <p class="slide-desc">Your complete, beginner-friendly guide to Security Operations Center fundamentals. Real concepts, real scenarios, real career results.</p>
+            <div class="slide-cta">
+              <a href="SOCTopics.html" class="btn btn-primary btn-lg">🚀 Start Learning</a>
+              <a href="Quiz.html" class="btn btn-outline btn-lg">🧠 Test Yourself</a>
+            </div>
+            <div class="slide-stats">
+              <div><span class="slide-stat-num">20+</span><div class="slide-stat-label">Core Topics</div></div>
+              <div><span class="slide-stat-num">50+</span><div class="slide-stat-label">Interview Q&As</div></div>
+              <div><span class="slide-stat-num">100%</span><div class="slide-stat-label">Free Forever</div></div>
+            </div>
+          </div>
+          <div class="slide-visual">
+            <!-- Security Monitoring SVG -->
+            <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="s1bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f0fdf4"/>
+                  <stop offset="100%" stop-color="#dcfce7"/>
+                </linearGradient>
+                <linearGradient id="s1shield" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22c55e"/>
+                  <stop offset="100%" stop-color="#15803d"/>
+                </linearGradient>
+              </defs>
+              <!-- Background blob -->
+              <ellipse cx="260" cy="220" rx="210" ry="185" fill="url(#s1bg)"/>
+              <!-- Desk -->
+              <rect x="80" y="300" width="340" height="18" rx="6" fill="#d1fae5"/>
+              <!-- Monitor stand -->
+              <rect x="222" y="258" width="16" height="45" fill="#bbf7d0"/>
+              <rect x="195" y="298" width="70" height="10" rx="3" fill="#86efac"/>
+              <!-- Monitor screen -->
+              <rect x="100" y="130" width="260" height="135" rx="14" fill="#0f172a"/>
+              <rect x="108" y="138" width="244" height="119" rx="10" fill="#111827"/>
+              <!-- Screen content: terminal lines -->
+              <rect x="118" y="150" width="80" height="5" rx="2" fill="#22c55e" opacity=".9"/>
+              <rect x="118" y="162" width="140" height="5" rx="2" fill="#4ade80" opacity=".6"/>
+              <rect x="118" y="174" width="110" height="5" rx="2" fill="#86efac" opacity=".5"/>
+              <rect x="118" y="186" width="160" height="5" rx="2" fill="#22c55e" opacity=".7"/>
+              <rect x="118" y="198" width="90"  height="5" rx="2" fill="#4ade80" opacity=".5"/>
+              <rect x="118" y="210" width="130" height="5" rx="2" fill="#86efac" opacity=".4"/>
+              <rect x="118" y="222" width="70"  height="5" rx="2" fill="#22c55e" opacity=".8"/>
+              <!-- Alert badge on screen -->
+              <rect x="260" y="148" width="80" height="28" rx="6" fill="#dc2626"/>
+              <text x="300" y="167" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="monospace">⚠ ALERT</text>
+              <!-- Keyboard -->
+              <rect x="140" y="278" width="180" height="22" rx="5" fill="#d1fae5"/>
+              <rect x="148" y="283" width="20" height="6" rx="2" fill="#86efac"/>
+              <rect x="173" y="283" width="20" height="6" rx="2" fill="#86efac"/>
+              <rect x="198" y="283" width="20" height="6" rx="2" fill="#86efac"/>
+              <rect x="223" y="283" width="20" height="6" rx="2" fill="#86efac"/>
+              <rect x="248" y="283" width="20" height="6" rx="2" fill="#86efac"/>
+              <rect x="158" y="293" width="140" height="4" rx="2" fill="#bbf7d0"/>
+              <!-- Shield icon floating -->
+              <circle cx="400" cy="130" r="45" fill="rgba(34,197,94,0.12)" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <path d="M400 110 L418 120 L418 138 C418 152 400 160 400 160 C400 160 382 152 382 138 L382 120 Z" fill="url(#s1shield)"/>
+              <rect x="395" y="138" width="10" height="8" rx="2" fill="#fff" opacity=".9"/>
+              <path d="M397 138 L397 134 C397 131 403 131 403 134 L403 138" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Floating alert cards -->
+              <rect x="28" y="155" width="120" height="48" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="1.5" filter="drop-shadow(0 4px 8px rgba(0,0,0,0.1))"/>
+              <circle cx="48" cy="179" r="10" fill="rgba(239,68,68,0.12)"/>
+              <text x="48" y="183" text-anchor="middle" font-size="10">🔴</text>
+              <rect x="64" y="165" width="70" height="5" rx="2" fill="#1e293b"/>
+              <rect x="64" y="175" width="55" height="4" rx="2" fill="#94a3b8"/>
+              <rect x="64" y="185" width="45" height="4" rx="2" fill="#22c55e"/>
+
+              <rect x="358" y="230" width="120" height="48" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="1.5" filter="drop-shadow(0 4px 8px rgba(0,0,0,0.1))"/>
+              <circle cx="378" cy="254" r="10" fill="rgba(34,197,94,0.12)"/>
+              <text x="378" y="258" text-anchor="middle" font-size="10">✅</text>
+              <rect x="394" y="240" width="68" height="5" rx="2" fill="#1e293b"/>
+              <rect x="394" y="250" width="50" height="4" rx="2" fill="#94a3b8"/>
+              <rect x="394" y="260" width="40" height="4" rx="2" fill="#22c55e"/>
+            </svg>
+
+            <div class="float-card fc1">
+              <div class="fc-icon fc-green">🛡️</div>
+              <div><div style="font-size:.7rem;color:#64748b;font-weight:600">SIEM ALERT</div><div>Threat Detected</div></div>
+            </div>
+            <div class="float-card fc2">
+              <div class="fc-icon fc-green">✅</div>
+              <div><div style="font-size:.7rem;color:#64748b;font-weight:600">STATUS</div><div>Incident Resolved</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <div class="container">
+        <div class="slide-inner">
+          <div class="slide-content">
+            <div class="slide-badge"><span class="live-dot"></span> Real-World Scenarios</div>
+            <h1 class="slide-title">Learn From <span class="highlight">Real Attack</span><br>Scenarios</h1>
+            <p class="slide-desc">20+ in-depth topics covering phishing, ransomware, MITRE ATT&CK, SIEM, EDR and more — each with detailed real-world examples from actual breaches.</p>
+            <div class="slide-cta">
+              <a href="SOCTopics.html" class="btn btn-primary btn-lg">📚 Explore Topics</a>
+              <a href="MockInterview.html" class="btn btn-outline btn-lg">💼 Mock Interview</a>
+            </div>
+            <div class="slide-stats">
+              <div><span class="slide-stat-num">15+</span><div class="slide-stat-label">Attack Types</div></div>
+              <div><span class="slide-stat-num">10</span><div class="slide-stat-label">MITRE Tactics</div></div>
+              <div><span class="slide-stat-num">5+</span><div class="slide-stat-label">SIEM Tools</div></div>
+            </div>
+          </div>
+          <div class="slide-visual">
+            <!-- Threat Intelligence Map SVG -->
+            <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="s2bg" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f0fdf4"/>
+                  <stop offset="100%" stop-color="#ecfdf5"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="250" cy="210" rx="210" ry="185" fill="url(#s2bg)"/>
+              <!-- Central hub -->
+              <circle cx="250" cy="210" r="52" fill="#22c55e" opacity=".12" stroke="#22c55e" stroke-width="1.5"/>
+              <circle cx="250" cy="210" r="35" fill="#22c55e" opacity=".18"/>
+              <circle cx="250" cy="210" r="22" fill="#22c55e"/>
+              <text x="250" y="215" text-anchor="middle" font-size="18" fill="#fff">🛡️</text>
+              <!-- Threat nodes + lines -->
+              <!-- Node 1 -->
+              <line x1="250" y1="175" x2="250" y2="110" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" opacity=".5"/>
+              <circle cx="250" cy="90" r="28" fill="rgba(239,68,68,.1)" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="250" y="86" text-anchor="middle" font-size="14">🔴</text>
+              <text x="250" y="100" text-anchor="middle" font-size="9" fill="#dc2626" font-weight="700" font-family="sans-serif">PHISHING</text>
+              <!-- Node 2 -->
+              <line x1="287" y1="197" x2="355" y2="155" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5 4" opacity=".5"/>
+              <circle cx="375" cy="143" r="28" fill="rgba(234,88,12,.1)" stroke="#ea580c" stroke-width="1.5"/>
+              <text x="375" y="139" text-anchor="middle" font-size="14">⚡</text>
+              <text x="375" y="153" text-anchor="middle" font-size="9" fill="#ea580c" font-weight="700" font-family="sans-serif">MALWARE</text>
+              <!-- Node 3 -->
+              <line x1="287" y1="223" x2="355" y2="265" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 4" opacity=".5"/>
+              <circle cx="375" cy="277" r="28" fill="rgba(124,58,237,.1)" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="375" y="273" text-anchor="middle" font-size="14">🔒</text>
+              <text x="375" y="287" text-anchor="middle" font-size="9" fill="#7c3aed" font-weight="700" font-family="sans-serif">RANSOM</text>
+              <!-- Node 4 -->
+              <line x1="213" y1="223" x2="145" y2="265" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 4" opacity=".5"/>
+              <circle cx="125" cy="277" r="28" fill="rgba(37,99,235,.1)" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="125" y="273" text-anchor="middle" font-size="14">🌐</text>
+              <text x="125" y="287" text-anchor="middle" font-size="9" fill="#2563eb" font-weight="700" font-family="sans-serif">DDoS</text>
+              <!-- Node 5 -->
+              <line x1="213" y1="197" x2="145" y2="155" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="5 4" opacity=".5"/>
+              <circle cx="125" cy="143" r="28" fill="rgba(8,145,178,.1)" stroke="#0891b2" stroke-width="1.5"/>
+              <text x="125" y="139" text-anchor="middle" font-size="14">📡</text>
+              <text x="125" y="153" text-anchor="middle" font-size="9" fill="#0891b2" font-weight="700" font-family="sans-serif">C2 SERVER</text>
+              <!-- Node 6 - bottom -->
+              <line x1="250" y1="245" x2="250" y2="318" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5 4" opacity=".5"/>
+              <circle cx="250" cy="338" r="28" fill="rgba(21,128,61,.1)" stroke="#15803d" stroke-width="1.5"/>
+              <text x="250" y="334" text-anchor="middle" font-size="14">🕵️</text>
+              <text x="250" y="348" text-anchor="middle" font-size="9" fill="#15803d" font-weight="700" font-family="sans-serif">APT GROUP</text>
+              <!-- Rotating ring -->
+              <circle cx="250" cy="210" r="80" fill="none" stroke="#22c55e" stroke-width="1" stroke-dasharray="4 6" opacity=".3"/>
+              <circle cx="250" cy="210" r="115" fill="none" stroke="#86efac" stroke-width="1" stroke-dasharray="3 8" opacity=".2"/>
+            </svg>
+
+            <div class="float-card fc1">
+              <div class="fc-icon fc-red">⚠️</div>
+              <div><div style="font-size:.7rem;color:#64748b;font-weight:600">THREAT INTEL</div><div>Active Campaign</div></div>
+            </div>
+            <div class="float-card fc2">
+              <div class="fc-icon fc-blue">🔍</div>
+              <div><div style="font-size:.7rem;color:#64748b;font-weight:600">ANALYSIS</div><div>IOC Detected</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <div class="container">
+        <div class="slide-inner">
+          <div class="slide-content">
+            <div class="slide-badge"><span class="live-dot"></span> Interview Prep</div>
+            <h1 class="slide-title">Ace Every <span class="highlight">SOC Interview</span><br>With Confidence</h1>
+            <p class="slide-desc">50+ curated Q&As from real SOC analyst interviews at top companies. Beginner to advanced — with model answers and pro tips from industry experts.</p>
+            <div class="slide-cta">
+              <a href="MockInterview.html" class="btn btn-primary btn-lg">💼 Practice Now</a>
+              <a href="ContactUs.html" class="btn btn-outline btn-lg">📬 Get Help</a>
+            </div>
+            <div class="slide-stats">
+              <div><span class="slide-stat-num">11</span><div class="slide-stat-label">Interview Q&As</div></div>
+              <div><span class="slide-stat-num">3</span><div class="slide-stat-label">Difficulty Levels</div></div>
+              <div><span class="slide-stat-num">100%</span><div class="slide-stat-label">Beginner Safe</div></div>
+            </div>
+          </div>
+          <div class="slide-visual">
+            <!-- Career/Interview SVG -->
+            <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="s3bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ecfdf5"/>
+                  <stop offset="100%" stop-color="#f0fdf4"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="250" cy="210" rx="205" ry="180" fill="url(#s3bg)"/>
+              <!-- Person silhouette (analyst) -->
+              <circle cx="250" cy="130" r="35" fill="#22c55e" opacity=".8"/>
+              <text x="250" y="140" text-anchor="middle" font-size="28">👨‍💻</text>
+              <!-- Body -->
+              <rect x="210" y="162" width="80" height="70" rx="12" fill="#16a34a" opacity=".75"/>
+              <!-- Desk -->
+              <rect x="120" y="232" width="260" height="14" rx="5" fill="#bbf7d0"/>
+              <!-- Laptop -->
+              <rect x="182" y="196" width="136" height="90" rx="8" fill="#0f172a"/>
+              <rect x="190" y="203" width="120" height="76" rx="5" fill="#111827"/>
+              <!-- Screen content -->
+              <rect x="198" y="212" width="50" height="5" rx="2" fill="#22c55e" opacity=".8"/>
+              <rect x="198" y="222" width="80" height="4" rx="2" fill="#4ade80" opacity=".6"/>
+              <rect x="198" y="232" width="65" height="4" rx="2" fill="#86efac" opacity=".5"/>
+              <rect x="198" y="242" width="90" height="4" rx="2" fill="#22c55e" opacity=".7"/>
+              <rect x="198" y="252" width="55" height="4" rx="2" fill="#4ade80" opacity=".5"/>
+              <rect x="198" y="262" width="75" height="4" rx="2" fill="#86efac" opacity=".4"/>
+              <!-- Certificate badge floating -->
+              <rect x="348" y="120" width="110" height="90" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1.5" filter="drop-shadow(0 8px 20px rgba(0,0,0,0.1))"/>
+              <rect x="356" y="128" width="94" height="50" rx="8" fill="linear-gradient(135deg, #22c55e, #16a34a)"/>
+              <rect x="356" y="128" width="94" height="50" rx="8" fill="#22c55e"/>
+              <text x="403" y="156" text-anchor="middle" font-size="22">🏆</text>
+              <rect x="360" y="185" width="82" height="5" rx="2" fill="#1e293b"/>
+              <rect x="368" y="195" width="66" height="4" rx="2" fill="#94a3b8"/>
+              <!-- Skill badges -->
+              <rect x="35" y="150" width="95" height="30" rx="8" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1"/>
+              <text x="82" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d" font-family="sans-serif">Security+</text>
+              <rect x="35" y="190" width="95" height="30" rx="8" fill="#dbeafe" stroke="#bfdbfe" stroke-width="1"/>
+              <text x="82" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8" font-family="sans-serif">CySA+</text>
+              <rect x="35" y="230" width="95" height="30" rx="8" fill="#fef3c7" stroke="#fde68a" stroke-width="1"/>
+              <text x="82" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309" font-family="sans-serif">CEH</text>
+              <!-- Growth arrow -->
+              <path d="M370 310 L400 280 L430 295 L460 260" stroke="#22c55e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="460" cy="260" r="6" fill="#22c55e"/>
+            </svg>
+
+            <div class="float-card fc1">
+              <div class="fc-icon fc-green">🎯</div>
+              <div><div style="font-size:.7rem;color:#64748b;font-weight:600">INTERVIEW</div><div>Interview Ready!</div></div>
+            </div>
+            <div class="float-card fc2">
+              <div class="fc-icon fc-green">📈</div>
+              <div><div style="font-size:.7rem;color:#64748b;font-weight:600">CAREER</div><div>Level Up!</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .hero-slider -->
+
+  <!-- Slider Navigation -->
+  <div class="slider-arrows">
+    <button class="slider-arrow slider-prev" aria-label="Previous slide">←</button>
+    <button class="slider-arrow slider-next" aria-label="Next slide">→</button>
+  </div>
+  <div class="slider-controls">
+    <div class="slider-dot active"></div>
+    <div class="slider-dot"></div>
+    <div class="slider-dot"></div>
+  </div>
+  <div class="slider-progress"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     STATS BAR
+════════════════════════════════════════════════════════════ -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-icon">📚</span>
+        <span class="stat-num" data-target="20" data-suffix="+">0+</span>
+        <div class="stat-label">Core Topics</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-icon">💼</span>
+        <span class="stat-num" data-target="50" data-suffix="+">0+</span>
+        <div class="stat-label">Interview Q&As</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-icon">🧠</span>
+        <span class="stat-num" data-target="15">0</span>
+        <div class="stat-label">Quiz Questions</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-icon">🌍</span>
+        <span class="stat-num" data-target="100" data-suffix="%">0%</span>
+        <div class="stat-label">Completely Free</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURES — WHAT YOU'LL LEARN
+════════════════════════════════════════════════════════════ -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-tag reveal">📖 Learning Path</div>
+      <h2 class="section-title reveal">Everything You Need to <span>Break Into SOC</span></h2>
+      <p class="section-subtitle reveal">Six comprehensive topic areas covering every skill a beginner SOC analyst needs — from fundamentals to tools to threat response.</p>
+    </div>
+    <div class="features-grid">
+      <a href="SOCTopics.html" class="feature-card reveal">
+        <div class="feature-icon">🏗️</div>
+        <h3>SOC Fundamentals</h3>
+        <p>SOC structure, tier levels, analyst roles, responsibilities, and the security mindset you need from day one.</p>
+        <div class="feature-link">Learn More →</div>
+      </a>
+      <a href="SOCTopics.html" class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">🌐</div>
+        <h3>Network Security</h3>
+        <p>TCP/IP, firewalls, IDS/IPS, network traffic analysis, packet inspection, and common network attacks.</p>
+        <div class="feature-link">Learn More →</div>
+      </a>
+      <a href="SOCTopics.html" class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">🔴</div>
+        <h3>Threat Intelligence</h3>
+        <p>IOCs, TTPs, threat actors, MITRE ATT&CK framework, Cyber Kill Chain, and threat hunting basics.</p>
+        <div class="feature-link">Learn More →</div>
+      </a>
+      <a href="SOCTopics.html" class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">📊</div>
+        <h3>SIEM & Log Analysis</h3>
+        <p>How SIEM works, critical log sources, Windows Event IDs, alert triage, and Splunk basics.</p>
+        <div class="feature-link">Learn More →</div>
+      </a>
+      <a href="SOCTopics.html" class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">🚨</div>
+        <h3>Incident Response</h3>
+        <p>NIST IR lifecycle, containment strategies, playbooks, forensics order of volatility, and post-incident reporting.</p>
+        <div class="feature-link">Learn More →</div>
+      </a>
+      <a href="SOCTopics.html" class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">🛠️</div>
+        <h3>SOC Tools & Tech</h3>
+        <p>SIEM, EDR, SOAR platforms, threat intel feeds, ticketing systems, and the complete SOC toolchain.</p>
+        <div class="feature-link">Learn More →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     HOW IT WORKS — 4 STEPS
+════════════════════════════════════════════════════════════ -->
+<section class="section-pad steps-section">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-tag reveal">📍 Your Journey</div>
+      <h2 class="section-title reveal">How to <span>Get Started</span></h2>
+      <p class="section-subtitle reveal">Four simple steps to go from complete beginner to interview-ready SOC Analyst.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <span class="step-icon">📚</span>
+        <h3>Study the Topics</h3>
+        <p>Work through all 20+ SOC topics in order. Each includes definition, real examples, and interview tips.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <span class="step-icon">🧠</span>
+        <h3>Test Yourself</h3>
+        <p>Take the 15-question quiz after each section to check your understanding and identify weak areas.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <span class="step-icon">💼</span>
+        <h3>Practice Interviews</h3>
+        <p>Tackle 11 real interview questions across beginner, intermediate, and advanced difficulty levels.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <span class="step-icon">🚀</span>
+        <h3>Land the Job</h3>
+        <p>Apply with confidence. SOC analyst roles are in high demand with entry-level salaries starting at $60k+.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2>Ready to Start Your <span>Cybersecurity Journey?</span></h2>
+      <p>Join thousands of beginners learning SOC skills — completely free, no registration required.</p>
+      <div class="cta-buttons">
+        <a href="SOCTopics.html"     class="btn btn-white btn-lg">📚 Start Learning</a>
+        <a href="MockInterview.html" class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,.5)">💼 Mock Interview</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ── Footer ────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-row">
+          <div class="logo-icon">🛡️</div>
+          <div class="logo-name">SOC Cybersecurity Academy</div>
+        </div>
+        <p>Your complete beginner-friendly guide to becoming a Security Operations Center Analyst. Free forever.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="LinkedIn">💼</a>
+          <a href="#" class="social-link" title="Discord">💬</a>
+          <a href="#" class="social-link" title="Twitter">🐦</a>
+          <a href="#" class="social-link" title="GitHub">🐱</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <ul class="footer-links">
+          <li><a href="SOCTopics.html">SOC Fundamentals</a></li>
+          <li><a href="SOCTopics.html">Network Security</a></li>
+          <li><a href="SOCTopics.html">Threat Intelligence</a></li>
+          <li><a href="SOCTopics.html">SIEM & Logs</a></li>
+          <li><a href="SOCTopics.html">Incident Response</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Practice</h4>
+        <ul class="footer-links">
+          <li><a href="MockInterview.html">Beginner Q&As</a></li>
+          <li><a href="MockInterview.html">Intermediate Q&As</a></li>
+          <li><a href="MockInterview.html">Advanced Q&As</a></li>
+          <li><a href="Quiz.html">Knowledge Quiz</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Academy</h4>
+        <ul class="footer-links">
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="ContactUs.html">Contact Us</a></li>
+          <li><a href="ContactUs.html">FAQ</a></li>
+          <li><a href="ContactUs.html">Suggest a Topic</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>SOC Cybersecurity Academy</span>. Built for Beginners · Free Forever.</p>
+      <p>Stay Vigilant. <span>Stay Curious.</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   SOC Cybersecurity Academy — Shared JavaScript
+   ================================================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initNav();
+  initScrollReveal();
+  initFAQ();
+
+  // Page-specific inits
+  if (document.querySelector('.hero-slider')) initSlider();
+  if (document.querySelector('.stats-bar'))   initCounters();
+  if (document.querySelector('.topic-list'))  initTopics();
+  if (document.querySelector('.q-card'))      initInterviewCards();
+  if (document.querySelector('.quiz-wrapper'))initQuiz();
+  if (document.querySelector('.form-card'))   initContactForm();
+  if (document.querySelector('.topics-filter')) initFilters();
+});
+
+/* ── Theme ─────────────────────────────────────────────────── */
+function initTheme() {
+  const saved = localStorage.getItem('soc-theme') || 'light';
+  applyTheme(saved);
+  document.querySelectorAll('.theme-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const curr = document.documentElement.getAttribute('data-theme');
+      applyTheme(curr === 'light' ? 'dark' : 'light');
+    });
+  });
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('soc-theme', theme);
+  document.querySelectorAll('.theme-toggle').forEach(btn => {
+    btn.textContent = theme === 'light' ? '🌙' : '☀️';
+    btn.title = theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+  });
+}
+
+/* ── Navigation ────────────────────────────────────────────── */
+function initNav() {
+  // Active link
+  const page = window.location.pathname.split('/').pop() || 'Home.html';
+  document.querySelectorAll('.nav-link').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === page || (page === '' && href === 'Home.html')) {
+      link.classList.add('active');
+    }
+  });
+
+  // Scroll shadow
+  const navbar = document.querySelector('.navbar');
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+  }
+
+  // Hamburger mobile menu
+  const hamburger = document.querySelector('.hamburger');
+  const mobileNav = document.querySelector('.mobile-nav');
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+    // Close on link click
+    mobileNav.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+      });
+    });
+  }
+}
+
+/* ── Scroll Reveal ─────────────────────────────────────────── */
+function initScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+/* ── Hero Slider ────────────────────────────────────────────── */
+function initSlider() {
+  const slides = document.querySelectorAll('.slide');
+  const dots   = document.querySelectorAll('.slider-dot');
+  const bar    = document.querySelector('.slider-progress');
+  let current  = 0;
+  let timer    = null;
+  const DURATION = 6000;
+
+  function show(idx) {
+    slides[current].classList.remove('active');
+    slides[current].classList.add('prev');
+    setTimeout(() => slides[current < slides.length ? current : 0].classList.remove('prev'), 700);
+
+    current = (idx + slides.length) % slides.length;
+    slides[current].classList.add('active');
+
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+
+    // Reset progress bar
+    if (bar) { bar.style.animation = 'none'; bar.offsetHeight; bar.style.animation = `slideProgress ${DURATION}ms linear`; }
+  }
+
+  function autoPlay() {
+    timer = setInterval(() => show(current + 1), DURATION);
+  }
+
+  function pause() { clearInterval(timer); }
+
+  // Arrow buttons
+  document.querySelector('.slider-prev')?.addEventListener('click', () => { pause(); show(current - 1); autoPlay(); });
+  document.querySelector('.slider-next')?.addEventListener('click', () => { pause(); show(current + 1); autoPlay(); });
+
+  // Dots
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => { pause(); show(i); autoPlay(); });
+  });
+
+  // Pause on hover
+  const section = document.querySelector('.hero-slider-section');
+  if (section) {
+    section.addEventListener('mouseenter', pause);
+    section.addEventListener('mouseleave', autoPlay);
+  }
+
+  // Init first slide
+  slides[0].classList.add('active');
+  autoPlay();
+}
+
+/* ── Animated Counters ─────────────────────────────────────── */
+function initCounters() {
+  const counters = document.querySelectorAll('.stat-num[data-target]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(c => observer.observe(c));
+}
+
+function animateCounter(el) {
+  const target  = parseInt(el.getAttribute('data-target'));
+  const suffix  = el.getAttribute('data-suffix') || '';
+  const prefix  = el.getAttribute('data-prefix') || '';
+  const duration = 2000;
+  const step    = target / (duration / 16);
+  let current   = 0;
+
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) { current = target; clearInterval(timer); }
+    el.textContent = prefix + Math.floor(current).toLocaleString() + suffix;
+  }, 16);
+}
+
+/* ── Topic Accordion ───────────────────────────────────────── */
+function initTopics() {
+  document.querySelectorAll('.topic-item').forEach(item => {
+    item.querySelector('.topic-header').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.topic-item').forEach(t => t.classList.remove('open'));
+      // Open clicked (if was closed)
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+}
+
+/* ── Topic Filters ─────────────────────────────────────────── */
+function initFilters() {
+  const btns  = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.topic-item');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      items.forEach(item => {
+        const matches = filter === 'all' || item.dataset.category === filter;
+        item.style.display = matches ? '' : 'none';
+      });
+    });
+  });
+}
+
+/* ── Interview Cards ───────────────────────────────────────── */
+function initInterviewCards() {
+  document.querySelectorAll('.answer-reveal-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const content = btn.nextElementSibling;
+      const isVisible = content.classList.contains('visible');
+      content.classList.toggle('visible');
+      btn.innerHTML = isVisible
+        ? '▶ Reveal Answer'
+        : '▼ Hide Answer';
+    });
+  });
+}
+
+/* ── FAQ ───────────────────────────────────────────────────── */
+function initFAQ() {
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q')?.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+}
+
+/* ── Contact Form ──────────────────────────────────────────── */
+function initContactForm() {
+  const form = document.querySelector('.contact-form');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const first   = form.querySelector('#f-first')?.value.trim();
+    const email   = form.querySelector('#f-email')?.value.trim();
+    const message = form.querySelector('#f-message')?.value.trim();
+    if (!first || !email || !message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    const success = document.querySelector('.form-success');
+    if (success) {
+      success.classList.add('show');
+      form.reset();
+      setTimeout(() => success.classList.remove('show'), 6000);
+    }
+  });
+}
+
+/* ── Quiz ──────────────────────────────────────────────────── */
+const QUIZ_DATA = [
+  { q:"What does SIEM stand for and what is its primary function?",
+    opts:["Security Information and Event Management — Collects and correlates logs to detect threats","System Intelligence and Event Monitoring — Monitors server uptime","Security Infrastructure and Endpoint Management — Manages firewalls","Secure Internet and Email Monitoring — Filters email spam"],
+    correct:0, explain:"SIEM (Security Information and Event Management) collects logs from all sources, normalizes them, applies correlation rules, and generates alerts for analysts to investigate." },
+  { q:"An employee receives an email from 'Microsoft IT' asking them to click a link and enter their password. What type of attack is this?",
+    opts:["SQL Injection","Phishing","DDoS Attack","Man-in-the-Middle"],
+    correct:1, explain:"This is phishing — a social engineering attack where attackers impersonate a trusted entity to steal credentials. This targeted version (knowing the victim uses Microsoft) is spear phishing." },
+  { q:"What does the 'C' in the CIA Triad stand for?",
+    opts:["Cybersecurity","Confidentiality","Control","Compliance"],
+    correct:1, explain:"CIA = Confidentiality, Integrity, Availability. Confidentiality means only authorized users can access data. Encryption and access controls protect it; data breaches violate it." },
+  { q:"Malware that self-replicates across networks without any user interaction is called a:",
+    opts:["Virus","Trojan","Worm","Spyware"],
+    correct:2, explain:"A worm self-replicates automatically by exploiting vulnerabilities — no user action needed. WannaCry spread across hospital networks in minutes. A virus requires a host file and user action to spread." },
+  { q:"Which Windows Event ID indicates a SUCCESSFUL logon?",
+    opts:["4624","4625","4648","4688"],
+    correct:0, explain:"4624 = Successful Logon. 4625 = Failed Logon (brute force indicator). 4648 = Explicit credential logon (lateral movement indicator). 4688 = New process created." },
+  { q:"In the MITRE ATT&CK framework, which tactic involves attackers using scheduled tasks or registry keys to survive reboots?",
+    opts:["Initial Access","Execution","Persistence","Lateral Movement"],
+    correct:2, explain:"Persistence lets attackers maintain access through reboots. Methods include scheduled tasks (T1053), registry run keys (T1547), and malicious services (T1543)." },
+  { q:"What is the difference between a True Positive and a False Positive alert?",
+    opts:["True Positive = real threat; False Positive = alert but no real threat","True Positive = no alert, no threat; False Positive = alert when no threat","True Positive = high severity; False Positive = low severity","They mean the same thing"],
+    correct:0, explain:"True Positive: Alert fired AND it's real — escalate! False Positive: Alert fired but no real threat — document and tune. False Negatives (attack with no alert) are the worst outcome." },
+  { q:"Which tool is the industry standard for full packet capture and network traffic analysis?",
+    opts:["Splunk","Wireshark","Nessus","CrowdStrike"],
+    correct:1, explain:"Wireshark is the gold standard for packet capture and analysis — it lets analysts inspect every byte of traffic. Splunk = SIEM. Nessus = vulnerability scanner. CrowdStrike = EDR." },
+  { q:"An attacker uses stolen credentials to move from a compromised workstation to other servers. This is called:",
+    opts:["Privilege Escalation","Lateral Movement","Defense Evasion","Exfiltration"],
+    correct:1, explain:"Lateral movement is expanding reach across the network post-compromise. Common techniques include Pass-the-Hash, RDP, PsExec, and WMI — all covered in MITRE ATT&CK." },
+  { q:"What is a zero-day vulnerability?",
+    opts:["A patched vulnerability","A vulnerability unknown to the vendor — no patch exists","A vulnerability scoring zero on CVSS","A vulnerability only affecting new systems"],
+    correct:1, explain:"Zero-day = the vendor has had ZERO days to fix it because they don't know it exists. No signature can detect it — behavioral EDR tools are the primary defense." },
+  { q:"Which NIST IR phase covers destroying malware and restoring systems from clean backups?",
+    opts:["Preparation","Detection & Analysis","Containment, Eradication & Recovery","Post-Incident Activity"],
+    correct:2, explain:"Phase 3 = Containment (stop spread) + Eradication (remove threat) + Recovery (restore systems). Always contain BEFORE eradicating to prevent the threat from spreading further." },
+  { q:"A CVSS score of 9.8 is classified as:",
+    opts:["Medium","High","Critical","Low"],
+    correct:2, explain:"CVSS: 0.0=None, 0.1–3.9=Low, 4.0–6.9=Medium, 7.0–8.9=High, 9.0–10.0=Critical. Score 9.8 = Critical. Patch immediately — especially on internet-facing systems." },
+  { q:"What type of attack floods a target with traffic from thousands of bots to deny service to legitimate users?",
+    opts:["SQL Injection","Man-in-the-Middle","DDoS","Privilege Escalation"],
+    correct:2, explain:"DDoS (Distributed Denial of Service) uses a botnet to overwhelm targets. It attacks the Availability pillar of CIA. Mitigation includes upstream traffic scrubbing services." },
+  { q:"EDR differs from traditional antivirus primarily because it:",
+    opts:["Only blocks known malware signatures","Uses behavioral analysis to detect unknown threats","Replaces firewalls and IDS","Only scans files on download"],
+    correct:1, explain:"EDR (Endpoint Detection and Response) detects threats by monitoring behavior continuously — even unknown/zero-day threats. Traditional AV only matches known signatures and misses new malware variants." },
+  { q:"In digital forensics, what should you collect FIRST from a live compromised system?",
+    opts:["Hard disk image","Email logs","RAM (memory) contents","Registry backup"],
+    correct:2, explain:"Order of Volatility: collect most volatile first — RAM → processes → network connections → disk → logs. RAM contains decryption keys and running malware traces — it's gone when the system powers off." }
+];
+
+function initQuiz() {
+  let current = 0, score = 0, answered = false;
+
+  const startBtn    = document.querySelector('.quiz-start-btn');
+  const startScreen = document.getElementById('quiz-start');
+  const playScreen  = document.getElementById('quiz-play');
+  const resultScreen= document.getElementById('quiz-result');
+
+  startBtn?.addEventListener('click', startQuiz);
+  document.getElementById('quiz-next')?.addEventListener('click', nextQuestion);
+  document.getElementById('quiz-restart')?.addEventListener('click', () => {
+    current = 0; score = 0; answered = false;
+    resultScreen.style.display = 'none';
+    startScreen.style.display = 'block';
+  });
+
+  function startQuiz() {
+    startScreen.style.display = 'none';
+    playScreen.style.display  = 'block';
+    current = 0; score = 0;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = QUIZ_DATA[current];
+    answered = false;
+
+    document.getElementById('q-label').textContent  = `Question ${current + 1} of ${QUIZ_DATA.length}`;
+    document.getElementById('q-score').textContent  = `Score: ${score}`;
+    document.getElementById('q-text').textContent   = q.q;
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('q-feedback').innerHTML = '';
+    document.getElementById('quiz-next').className  = 'btn btn-primary quiz-next';
+
+    const progress = ((current) / QUIZ_DATA.length) * 100;
+    document.getElementById('q-progress').style.width = progress + '%';
+
+    const opts = document.getElementById('q-options');
+    opts.innerHTML = '';
+    ['A','B','C','D'].forEach((letter, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.innerHTML = `<span class="option-key">${letter}</span>${q.opts[i]}`;
+      btn.addEventListener('click', () => selectAnswer(i, btn));
+      opts.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(idx, btn) {
+    if (answered) return;
+    answered = true;
+    const q = QUIZ_DATA[current];
+    document.querySelectorAll('.quiz-option').forEach(o => o.disabled = true);
+    const fb = document.getElementById('q-feedback');
+
+    if (idx === q.correct) {
+      score++;
+      btn.classList.add('correct');
+      fb.className = 'quiz-feedback show correct-fb';
+      fb.innerHTML = `✅ <strong>Correct!</strong> ${q.explain}`;
+    } else {
+      btn.classList.add('wrong');
+      document.querySelectorAll('.quiz-option')[q.correct].classList.add('correct');
+      fb.className = 'quiz-feedback show wrong-fb';
+      fb.innerHTML = `❌ <strong>Not quite.</strong> ${q.explain}`;
+    }
+    document.getElementById('q-score').textContent = `Score: ${score}`;
+    document.getElementById('quiz-next').classList.add('show');
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current >= QUIZ_DATA.length) showResult();
+    else renderQuestion();
+  }
+
+  function showResult() {
+    playScreen.style.display   = 'none';
+    resultScreen.style.display = 'block';
+    const pct = Math.round((score / QUIZ_DATA.length) * 100);
+    document.getElementById('r-score').textContent = score;
+    document.getElementById('r-total').textContent = `/ ${QUIZ_DATA.length}`;
+    document.getElementById('r-pct').textContent   = pct + '%';
+
+    let title, msg;
+    if      (pct >= 90) { title = '🏆 Outstanding! SOC Ready!'; msg = 'Excellent work! You have a strong grasp of SOC fundamentals and are ready to tackle real interviews with confidence.'; }
+    else if (pct >= 70) { title = '🥈 Great Job! Keep Going'; msg = 'Solid foundation! Review the topics you missed, then retake the quiz. You\'re well on your way.'; }
+    else if (pct >= 50) { title = '📚 Keep Practicing!'; msg = 'You\'re building your foundation. Go back through the SOC Topics, focus on weak areas, and try again.'; }
+    else                { title = '🔰 Just Getting Started'; msg = 'Don\'t be discouraged! Every expert started as a beginner. Review all topics carefully and try again!'; }
+
+    document.getElementById('r-title').textContent = title;
+    document.getElementById('r-msg').textContent   = msg;
+  }
+}
+
+</script>
+</body>
+</html>
